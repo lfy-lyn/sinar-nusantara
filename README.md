@@ -1,4 +1,140 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sinar Nusantara
+
+Sinar Nusantara adalah aplikasi administrasi persediaan dan transaksi berbasis web untuk mengelola barang, gudang, pembelian stok, penjualan, pelanggan, dan perpindahan stok antar-gudang.
+Aplikasi menggunakan panel admin [Filament](https://filamentphp.com/) pada Laravel. Antarmuka utama tersedia di `/admin` dan dilindungi oleh autentikasi.
+
+## Fitur
+
+- Dashboard admin dan autentikasi pengguna.
+- Manajemen barang dan kategori.
+- Manajemen gudang.
+- Manajemen pelanggan.
+- Pencatatan barang masuk beserta detailnya.
+- Pencatatan penjualan beserta detailnya.
+- Transfer barang antar-gudang.
+- Pembatalan transaksi barang masuk, penjualan, dan transfer gudang.
+- Role pengguna `admin` dan `operator`.
+
+## Teknologi
+
+- PHP 8.3 atau lebih baru
+- Laravel 13
+- Filament 5
+- Livewire 4
+- Vite 8
+- Tailwind CSS 4
+- Flowbite 4
+- SQLite atau MySQL
+
+## Persyaratan
+
+Pastikan perangkat kerja memiliki:
+
+- PHP dan ekstensi database yang sesuai
+- Composer
+- Node.js dan npm
+- Database SQLite atau MySQL
+
+Versi yang digunakan saat README ini dibuat adalah PHP 8.5.8 dan Composer 2.9.1.
+
+## Instalasi
+
+1. Clone repository dan masuk ke folder project.
+
+2. Install dependensi PHP:
+
+    ```bash
+    composer install
+    ```
+
+3. Siapkan file environment dan application key:
+   Pada macOS atau Linux, gunakan `cp .env.example .env` sebagai pengganti perintah `copy`.
+
+4. Atur koneksi database pada `.env`. Untuk SQLite, buat file database jika belum ada:
+
+    ```bash
+    type nul > database\database.sqlite
+    ```
+
+    Pada macOS atau Linux, gunakan `touch database/database.sqlite`.
+
+    ```bash
+    php artisan migrate --seed
+    ```
+
+5. Install dependensi frontend:
+
+    ```bash
+    npm install
+    ```
+
+## Menjalankan aplikasi
+
+Untuk menjalankan server Laravel, queue worker, dan Vite sekaligus:
+
+```bash
+composer run dev
+```
+
+Aplikasi dapat diakses melalui [http://localhost:8000/admin](http://localhost:8000/admin).
+
+Untuk menjalankan proses secara terpisah:
+
+```bash
+php artisan serve
+php artisan queue:listen --tries=1 --timeout=0
+npm run dev
+```
+
+Untuk membuat asset production:
+
+```bash
+npm run build
+```
+
+## Akun awal
+
+Seeder membuat akun berikut dengan password awal `password`:
+
+| Role     | Email                          |
+| -------- | ------------------------------ |
+| Admin    | `admin@sinarnusantara.test`    |
+| Operator | `operator@sinarnusantara.test` |
+
+Ganti password akun setelah login pada environment selain development.
+
+## Testing
+
+Jalankan seluruh test dengan:
+
+```bash
+php artisan test --compact
+```
+
+Atau gunakan script Composer:
+
+```bash
+composer run test
+```
+
+## Struktur penting
+
+```text
+app/Filament/Resources/   Resource panel admin
+app/Models/               Model Eloquent
+database/migrations/      Struktur tabel database
+database/seeders/         Role dan akun awal
+resources/                Asset frontend dan view
+routes/                   Route aplikasi
+tests/                    Test Pest
+```
+
+## Dokumentasi
+
+- [Dokumentasi Laravel](https://laravel.com/docs)
+- [Dokumentasi Filament](https://filamentphp.com/docs)
+- [Dokumentasi Vite](https://vite.dev/guide/)
+  <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
 <a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
